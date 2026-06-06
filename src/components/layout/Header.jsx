@@ -1,4 +1,4 @@
-import { Menu } from 'lucide-react';
+import { Menu, Home } from 'lucide-react';
 import { useUser } from '../../context/UserContext';
 import { useNavigate } from 'react-router-dom';
 
@@ -24,14 +24,22 @@ export default function Header({ onMobileMenuOpen }) {
 
       <div className="hidden lg:block" />
 
-      <button
-        onClick={() => navigate('/profile')}
-        className="w-9 h-9 rounded-full bg-primary flex items-center justify-center hover:bg-primary-dark transition-colors"
-      >
-        <span className="text-white font-semibold text-sm">
-          {userName ? userName.charAt(0).toUpperCase() : 'P'}
-        </span>
-      </button>
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => navigate('/')}
+          className="w-9 h-9 rounded-full bg-primary flex items-center justify-center hover:bg-primary-dark transition-colors"
+        >
+          <Home size={18} className="text-white" />
+        </button>
+        <button
+          onClick={() => navigate('/profile')}
+          className="w-9 h-9 rounded-full bg-primary flex items-center justify-center hover:bg-primary-dark transition-colors"
+        >
+          <span className="text-white font-semibold text-sm">
+            {userName ? userName.charAt(0).toUpperCase() : 'P'}
+          </span>
+        </button>
+      </div>
     </header>
   );
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
+import { Menu } from 'lucide-react';
 import Sidebar from './Sidebar';
-import Header from './Header';
 
 export default function Layout() {
   const [collapsed, setCollapsed] = useState(false);
@@ -21,7 +21,14 @@ export default function Layout() {
           collapsed ? 'lg:ml-16' : 'lg:ml-64'
         }`}
       >
-        <Header onMobileMenuOpen={() => setMobileOpen(true)} />
+        {/* Mobile hamburger — only visible on small screens */}
+        <button
+          onClick={() => setMobileOpen(true)}
+          className="lg:hidden fixed top-4 left-4 z-30 p-2 rounded-lg bg-white shadow-sm border border-gray-200 text-gray-600 hover:bg-gray-100"
+        >
+          <Menu size={22} />
+        </button>
+
         <main className="flex-1 p-4 sm:p-6">
           <Outlet />
         </main>

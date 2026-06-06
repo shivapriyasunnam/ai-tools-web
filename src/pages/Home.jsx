@@ -1,8 +1,8 @@
 import { useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import {
   Wallet, TrendingUp, CheckSquare, Bell, Timer, Calendar,
-  Clock, Plus, BarChart2, PieChart,
+  Clock, Plus, BarChart2, PieChart, Home as HomeIcon,
 } from 'lucide-react';
 import { ExpenseContext } from '../context/ExpenseContext';
 import { IncomeContext } from '../context/IncomeContext';
@@ -127,25 +127,45 @@ export default function Home() {
         <h1 className="text-3xl font-bold text-gray-900 tracking-tight">
           {getGreeting()}{userName ? `, ${userName}` : ''}!
         </h1>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => navigate('/')}
+            className="w-9 h-9 rounded-full bg-primary flex items-center justify-center hover:bg-primary-dark transition-colors"
+          >
+            <HomeIcon size={18} className="text-white" />
+          </button>
+          <button
+            onClick={() => navigate('/profile')}
+            className="w-9 h-9 rounded-full bg-primary flex items-center justify-center hover:bg-primary-dark transition-colors"
+          >
+            <span className="text-white font-semibold text-sm">
+              {userName ? userName.charAt(0).toUpperCase() : 'P'}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Today's Overview */}
       <p className="text-xl font-bold text-gray-900 mb-4">Today's Overview</p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
         <StatCard
+          to="/meetings-scheduler"
           icon="📅" iconBg="#DBEAFE" badge="Today" badgeBg="#DBEAFE" badgeColor="#1E40AF"
           value={0} label="Meetings Scheduled" subtext="No meetings scheduled"
         />
         <StatCard
+          to="/pomodoro-timer"
           icon="⏱️" iconBg="#FCE7F3" badge="Active" badgeBg="#FEF3C7" badgeColor="#92400E"
           value={totalSessions} label="Pomodoro Sessions" subtext={`${totalFocusedHours} focused`}
         />
         <StatCard
+          to="/todo-list"
           icon="✅" iconBg="#F3E8FF"
           value={`${completedTodos}/${totalTodos}`} label="Tasks"
           subtext={completedTodos === 0 ? 'No tasks completed' : `${completedTodos} done, ${pendingTodos} pending`}
         />
         <StatCard
+          to="/reminders"
           icon="⏰" iconBg="#FEF3C7"
           value={totalReminders} label="Reminders"
           subtext={totalReminders === 0 ? 'No active reminders' : "Don't forget!"}
@@ -303,9 +323,9 @@ export default function Home() {
   );
 }
 
-function StatCard({ icon, iconBg, badge, badgeBg, badgeColor, value, label, subtext }) {
-  return (
-    <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+function StatCard({ to, icon, iconBg, badge, badgeBg, badgeColor, value, label, subtext }) {
+  const inner = (
+    <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md hover:border-gray-200 transition-all duration-150">
       <div className="flex items-center justify-between mb-3">
         <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ backgroundColor: iconBg }}>
           <span className="text-xl">{icon}</span>
@@ -321,4 +341,5 @@ function StatCard({ icon, iconBg, badge, badgeBg, badgeColor, value, label, subt
       <p className="text-xs text-gray-400 mt-0.5">{subtext}</p>
     </div>
   );
+  return to ? <Link to={to} className="block">{inner}</Link> : inner;
 }
